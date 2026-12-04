@@ -3,68 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vortex Trade — Симулятор Трейдинга</title>
+  <title>Vortex Trade</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Экран входа и регистрации -->
+  <div class="auth-overlay" id="auth-screen">
+    <div class="auth-box">
+      <div class="brand-title">Vortex Trade</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login">Вход</button>
+        <button class="auth-tab" id="tab-register">Регистрация</button>
+      </div>
+      <input type="text" id="auth-login" class="auth-input" placeholder="Логин" maxlength="16">
+      <input type="password" id="auth-password" class="auth-input" placeholder="Пароль" maxlength="20">
+      <div class="auth-error" id="auth-error"></div>
+      <button class="btn-trade btn-buy" id="auth-submit-btn">Войти</button>
+    </div>
+  </div>
 
   <!-- Верхняя панель -->
   <header class="top-bar">
     <div class="balance-box">
       <div class="coin-icon">₽</div>
-      <span id="balance-display">14.469.574</span>
+      <span id="balance-display">5.000</span>
     </div>
 
     <div class="brand-title">Vortex Trade</div>
 
-    <div class="user-profile">
-      <div class="gems-badge">
-        <span>💎</span>
-        <span id="gems-display">25</span>
-      </div>
-      <button class="shop-btn" id="open-shop-btn">Магазин</button>
-      <span id="username-display">Трейдер</span>
-      <div class="avatar">🦊</div>
-    </div>
+    <button class="logout-btn" id="logout-btn">Выйти</button>
   </header>
 
   <!-- Основная сетка игры -->
   <main class="game-container">
 
-    <!-- Левое меню -->
+    <!-- Левое меню (только Торговля) -->
     <aside class="sidebar-left">
       <nav class="nav-menu">
-        <div class="nav-item active" data-tab="trade">
+        <div class="nav-item active">
           <span>📈</span> Торговля
         </div>
-        <div class="nav-item" data-tab="mining">
-          <span>⛏️</span> Майнинг
-        </div>
-        <div class="nav-item" data-tab="business">
-          <span>🏢</span> Бизнес
-        </div>
-        <div class="nav-item" data-tab="schemes">
-          <span>🔥</span> Темки
-        </div>
-        <div class="nav-item" data-tab="collections">
-          <span>🏎️</span> Коллекции
-        </div>
       </nav>
-
-      <div class="reward-card" id="bonus-btn">
-        <div class="coin-icon">₽</div>
-        <div class="reward-text">
-          <strong>Получить 3.950.000</strong>
-          За просмотр бонуса
-        </div>
-      </div>
     </aside>
 
     <!-- Центральная область -->
     <section class="main-stage">
       <div class="asset-header">
         <div>
-          <h1 class="asset-title" id="asset-name">ScamHypeToken</h1>
+          <h1 class="asset-title" id="asset-name">SilverHypeToken</h1>
           <div class="asset-tabs">
             <button class="tab-btn active" data-coin="SHT">SHT</button>
             <button class="tab-btn" data-coin="ETH">ETH</button>
@@ -78,7 +65,7 @@
             <button class="upgrade-limit-btn" id="upgrade-cap-btn">Увеличить</button>
           </div>
           <div class="total-value">
-            Общая стоимость: <span id="portfolio-value">0 (+0%)</span>
+            Стоимость: <span id="portfolio-value">0 (+0%)</span>
           </div>
         </div>
       </div>
@@ -86,14 +73,10 @@
       <!-- Окно графика -->
       <div class="chart-wrapper">
         <canvas id="tradeChart"></canvas>
-        <div class="overlay-message" id="market-overlay">
-          Рынок на паузе...
-        </div>
       </div>
 
       <!-- Панель покупки и продажи -->
       <div class="trade-controls">
-        <!-- Покупка -->
         <div class="control-box buy">
           <button class="btn-trade btn-buy" id="buy-btn">Купить</button>
           <div class="slider-row">
@@ -102,11 +85,10 @@
           </div>
           <div class="trade-meta">
             <span><span id="buy-qty">1</span>/<span class="cap-hint">1.000</span></span>
-            <span>₽ <span id="buy-total-price">3.646</span></span>
+            <span>₽ <span id="buy-total-price">100</span></span>
           </div>
         </div>
 
-        <!-- Продажа -->
         <div class="control-box sell">
           <button class="btn-trade btn-sell" id="sell-btn">Продать</button>
           <div class="slider-row">
@@ -115,7 +97,7 @@
           </div>
           <div class="trade-meta">
             <span><span id="sell-qty">1</span>/<span class="cap-hint">1.000</span></span>
-            <span>₽ <span id="sell-total-price">3.646</span></span>
+            <span>₽ <span id="sell-total-price">100</span></span>
           </div>
         </div>
       </div>
@@ -125,39 +107,18 @@
       </div>
     </section>
 
-    <!-- Правая панель -->
+    <!-- Правая панель (Реальный топ и реальные сделки под ним) -->
     <aside class="sidebar-right">
       <div class="event-banner" id="event-status">
-        Ожидание рыночных новостей...
+        Рынок открыт. Стартовый капитал: 5.000 ₽
       </div>
 
       <div class="leaderboard-card">
         <div class="leaderboard-title">Топ миллионеров</div>
-        <div id="leaderboard-list">
-          <div class="leader-row">
-            <div class="leader-info"><span class="leader-rank">1</span> <span>Сергей Горб</span></div>
-            <span class="leader-score">2.15 квадрлн</span>
-          </div>
-          <div class="leader-row">
-            <div class="leader-info"><span class="leader-rank">2</span> <span>Александр Б.</span></div>
-            <span class="leader-score">2.15 квадрлн</span>
-          </div>
-          <div class="leader-row">
-            <div class="leader-info"><span class="leader-rank">3</span> <span>амир ризванов</span></div>
-            <span class="leader-score">2.15 квадрлн</span>
-          </div>
-          <div class="leader-row">
-            <div class="leader-info"><span class="leader-rank">4</span> <span>Nikita тот самый</span></div>
-            <span class="leader-score">2.15 квадрлн</span>
-          </div>
-        </div>
+        <div id="leaderboard-list"></div>
       </div>
 
-      <!-- Лента сделок в реальном времени -->
-      <div class="live-feed" id="live-feed">
-        <div class="feed-item">Артур Сатошин <span class="feed-buy">купил</span> 2236 SHT</div>
-        <div class="feed-item">Дамир Дампов <span class="feed-sell">продал</span> 82 BTC</div>
-      </div>
+      <div class="live-feed" id="live-feed"></div>
     </aside>
 
   </main>
