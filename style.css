@@ -1,0 +1,476 @@
+:root {
+  --bg-main: #0f1115;
+  --bg-panel: #161920;
+  --bg-card: #1d212a;
+  --bg-hover: #252a36;
+  --border-color: #2a303c;
+  --text-primary: #f0f2f5;
+  --text-secondary: #8b949e;
+  --accent-green: #2ebd85;
+  --accent-green-dark: #16382c;
+  --accent-red: #f6465d;
+  --accent-red-dark: #3d1c24;
+  --accent-gold: #f0b90b;
+  --accent-purple: #9b51e0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Верхняя панель */
+.top-bar {
+  height: 64px;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.balance-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.coin-icon {
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle, #ffd700, #b8860b);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  font-weight: 900;
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(240, 185, 11, 0.4);
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  background: linear-gradient(90deg, #2ebd85, #9b51e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gems-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #d896ff;
+}
+
+.shop-btn {
+  background: linear-gradient(135deg, #6e2b62, #451d47);
+  border: 1px solid #9b51e0;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.shop-btn:hover {
+  filter: brightness(1.2);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Основная сетка игры */
+.game-container {
+  display: grid;
+  grid-template-columns: 220px 1fr 290px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Левое меню */
+.sidebar-left {
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.nav-item:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background-color: rgba(46, 189, 133, 0.1);
+  color: var(--text-primary);
+  border-left-color: var(--accent-green);
+}
+
+.reward-card {
+  margin: 0 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.reward-card:hover {
+  border-color: var(--accent-gold);
+}
+
+.reward-text {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.reward-text strong {
+  color: var(--accent-gold);
+  display: block;
+}
+
+/* Центральная область (График и торговля) */
+.main-stage {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  gap: 16px;
+  position: relative;
+}
+
+.asset-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.asset-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.asset-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab-btn {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tab-btn.active {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+.portfolio-stats {
+  text-align: right;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.upgrade-limit-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+.total-value {
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* Окно графика */
+.chart-wrapper {
+  flex: 1;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+
+canvas#tradeChart {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Оверлей паузы/события */
+.overlay-message {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 17, 21, 0.75);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.overlay-message.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Панель Купить / Продать */
+.trade-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.control-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-trade {
+  height: 52px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.btn-buy {
+  background: linear-gradient(180deg, #1e4d3b 0%, #143629 100%);
+  border: 1px solid var(--accent-green);
+  color: #e6fff5;
+}
+
+.btn-buy:hover {
+  background: var(--accent-green);
+  color: #0b1913;
+}
+
+.btn-sell {
+  background: linear-gradient(180deg, #4d222b 0%, #36161d 100%);
+  border: 1px solid var(--accent-red);
+  color: #ffe6ea;
+}
+
+.btn-sell:hover {
+  background: var(--accent-red);
+  color: #fff;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent-green);
+  cursor: pointer;
+}
+
+.control-box.sell input[type="range"] {
+  accent-color: var(--accent-red);
+}
+
+.btn-max {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-max:hover {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+.trade-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.hint-footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Правая панель (Лидерборд и лента сделок) */
+.sidebar-right {
+  background-color: var(--bg-panel);
+  border-left: 1px solid var(--border-color);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.event-banner {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.leaderboard-card {
+  background: var(--bg-card);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leaderboard-title {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.leader-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.leader-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.leader-rank {
+  color: var(--text-secondary);
+  width: 14px;
+}
+
+.leader-score {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.live-feed {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.feed-item {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+}
+
+.feed-buy {
+  color: var(--accent-green);
+}
+
+.feed-sell {
+  color: var(--accent-red);
+}
